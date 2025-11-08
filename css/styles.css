@@ -1,0 +1,439 @@
+/* ========================================
+   CSS Variables - Design System
+   ======================================== */
+:root {
+    /* Colors - Baseado no Figma */
+    --primary-color: #9282FA;
+    --primary-hover: #7A6AE8;
+    --background: #14151D;
+    --surface: #23242C;
+    --surface-light: #2E2C30;
+    --text-primary: #F5F4F5;
+    --text-secondary: #98959D;
+    --text-tertiary: #666666;
+    --text-dark: #050505;
+    --border-color: #2E2C30;
+    --border-focus: #3E3C41;
+    --error-color: #EF4444;
+    --success-color: #10B981;
+    --overlay: rgba(0, 0, 0, 0.7);
+    
+    /* Gray Scale - Baseado no Figma */
+    --gray-50: #F5F4F5;
+    --gray-100: #B2AFB6;
+    --gray-200: #B2AFB6;
+    --gray-300: #98959D;
+    --gray-400: #666666;
+    --gray-500: #3E3C41;
+    --gray-600: #2E2C30;
+    --gray-700: #23242C;
+    --gray-800: #1E1E1E;
+    --gray-900: #14151D;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 200ms ease;
+    --transition-slow: 300ms ease;
+}
+
+/* ========================================
+   Reset & Base Styles
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+input, textarea {
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ========================================
+   Layout
+   ======================================== */
+.app-header {
+    background: var(--surface-light);
+    padding: 12px 20px;
+    border-bottom-right-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.logo-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.logo-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    line-height: 1.5em;
+    font-family: 'Inter Tight', var(--font-family);
+}
+
+.main-content {
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   Page Header
+   ======================================== */
+.page-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.title-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.page-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    font-family: 'Inter Tight', var(--font-family);
+}
+
+.page-subtitle {
+    font-size: var(--font-size-md);
+    color: var(--gray-300);
+    font-weight: 500;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* ========================================
+   Appointments List
+   ======================================== */
+.appointments-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.period-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.period-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.period-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.period-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--primary-color);
+    flex: 1;
+    font-family: 'Inter Tight', var(--font-family);
+}
+
+.period-time {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--gray-300);
+    font-family: 'Inter Tight', var(--font-family);
+}
+
+.clients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 20px;
+}
+
+/* ========================================
+   Appointment Item
+   ======================================== */
+.appointment-item {
+    padding: 0px 12px;
+    border-bottom: 0.6px solid #353339;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    height: auto;
+    min-height: 48px;
+}
+
+.appointment-item:last-child {
+    border-bottom: none;
+}
+
+.appointment-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+.appointment-time {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Inter', var(--font-family);
+    line-height: 1.7142857142857142em;
+    color: var(--text-primary);
+    width: 45px;
+    flex-shrink: 0;
+    text-align: left;
+}
+
+.appointment-names {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    width: 195px;
+    flex-shrink: 0;
+    align-items: baseline;
+}
+
+.pet-name {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', var(--font-family);
+    line-height: 1.3333333333333333em;
+    color: var(--text-primary);
+    text-align: left;
+}
+
+.tutor-name {
+    font-size: 12px;
+    font-weight: 400;
+    font-family: 'Inter', var(--font-family);
+    line-height: 1.3333333333333333em;
+    color: #98959D;
+    text-align: center;
+}
+
+.appointment-service {
+    font-size: 12px;
+    font-weight: 400;
+    font-family: 'Inter', var(--font-family);
+    line-height: 1.3333333333333333em;
+    color: #98959D;
+    width: 219.5px;
+    flex-shrink: 0;
+    text-align: left;
+}
+
+.appointment-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.btn-remove {
+    font-size: 12px;
+    font-weight: 400;
+    font-family: 'Inter', var(--font-family);
+    line-height: 1.3333333333333333em;
+    color: #666666;
+    text-decoration: none;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.btn-remove:hover {
+    color: var(--text-primary);
+}
+
+/* ========================================
+   Empty State
+   ======================================== */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--spacing-lg);
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: var(--font-size-lg);
+    color: var(--gray-300);
+}
+
+/* ========================================
+   Toast Notification
+   ======================================== */
+.toast {
+    position: fixed;
+    bottom: var(--spacing-xl);
+    left: 50%;
+    transform: translateX(-50%) translateY(150%);
+    background: var(--surface);
+    color: var(--text-primary);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    transition: transform var(--transition-base);
+    max-width: 90%;
+    border: 1px solid var(--border-color);
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast p {
+    margin: 0;
+    font-size: var(--font-size-md);
+}
+
+/* ========================================
+   Responsive - Tablet & Desktop
+   ======================================== */
+@media (min-width: 768px) {
+    .main-content {
+        padding: var(--spacing-2xl) var(--spacing-xl);
+    }
+    
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--spacing-xl);
+    }
+    
+    .title-section {
+        margin-bottom: 0;
+        flex: 1;
+    }
+    
+    .header-actions {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+    
+    .appointment-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 0px 12px;
+    }
+
+    .appointment-time {
+        width: 45px;
+        font-size: 14px;
+    }
+
+    .appointment-names {
+        width: 195px;
+    }
+
+    .appointment-service {
+        width: 219.5px;
+    }
+
+    .clients-list {
+        gap: 2px;
+        padding: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page-title {
+        font-size: var(--font-size-3xl);
+    }
+}
+

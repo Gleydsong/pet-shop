@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Pet - Agendamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="app-name">
+            <img src="assets/icons/dog.svg" alt="Mundo Pet" class="logo-icon">
+            <span class="logo-text">Mundo pet</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div class="title-section">
+                    <h1 class="page-title">Sua agenda</h1>
+                    <p class="page-subtitle">Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-filter">
+                        <img src="assets/icons/calendar.svg" alt="Calendário" class="input-icon">
+                        <input type="date" id="dateFilter" class="date-input">
+                        <img src="assets/icons/caret-down.svg" alt="" class="input-icon-right">
+                    </div>
+                    <button class="btn-primary btn-new-appointment" id="btnNewAppointment">
+                        NOVO AGENDAMENTO
+                    </button>
+                </div>
+            </section>
+
+            <!-- Appointments List -->
+            <section class="appointments-section" id="appointmentsList">
+                <!-- Morning -->
+                <div class="period-card" id="morningSection">
+                    <div class="period-header">
+                        <img src="assets/icons/sun.svg" alt="Manhã" class="period-icon">
+                        <h2 class="period-title">Manhã</h2>
+                        <span class="period-time">09h-12h</span>
+                    </div>
+                    <div class="clients-list" id="morningClients">
+                        <!-- Appointments will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Afternoon -->
+                <div class="period-card" id="afternoonSection">
+                    <div class="period-header">
+                        <img src="assets/icons/cloud-sun.svg" alt="Tarde" class="period-icon">
+                        <h2 class="period-title">Tarde</h2>
+                        <span class="period-time">13h-18h</span>
+                    </div>
+                    <div class="clients-list" id="afternoonClients">
+                        <!-- Appointments will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Evening -->
+                <div class="period-card" id="eveningSection">
+                    <div class="period-header">
+                        <img src="assets/icons/moon.svg" alt="Noite" class="period-icon">
+                        <h2 class="period-title">Noite</h2>
+                        <span class="period-time">18h-21h</span>
+                    </div>
+                    <div class="clients-list" id="eveningClients">
+                        <!-- Appointments will be rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <img src="assets/icons/paw.svg" alt="Sem agendamentos" class="empty-icon">
+                <p>Nenhum agendamento encontrado para esta data.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title-section">
+                    <h2 class="modal-title">Agende um atendimento</h2>
+                    <p class="modal-subtitle">Preencha os dados do cliente para realizar o agendamento:</p>
+                </div>
+                <button class="btn-close" id="btnCloseModal" aria-label="Fechar modal">
+                    <img src="assets/icons/close.svg" alt="Fechar">
+                </button>
+            </div>
+
+            <form class="modal-form" id="appointmentForm">
+                <!-- Tutor Name -->
+                <div class="form-group">
+                    <label for="tutorName" class="form-label">Nome do tutor</label>
+                    <div class="input-wrapper">
+                        <img src="assets/icons/user.svg" alt="" class="input-icon">
+                        <input 
+                            type="text" 
+                            id="tutorName" 
+                            class="form-input" 
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Pet Name -->
+                <div class="form-group">
+                    <label for="petName" class="form-label">Nome do pet</label>
+                    <div class="input-wrapper">
+                        <img src="assets/icons/paw.svg" alt="" class="input-icon">
+                        <input 
+                            type="text" 
+                            id="petName" 
+                            class="form-input" 
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label for="phone" class="form-label">Telefone</label>
+                    <div class="input-wrapper">
+                        <img src="assets/icons/phone.svg" alt="" class="input-icon">
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            class="form-input" 
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Service Description -->
+                <div class="form-group">
+                    <label for="service" class="form-label">Descrição do serviço</label>
+                    <textarea 
+                        id="service" 
+                        class="form-textarea" 
+                        rows="3"
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Date -->
+                <div class="form-group">
+                    <label for="appointmentDate" class="form-label">Data</label>
+                    <div class="input-wrapper">
+                        <img src="assets/icons/calendar.svg" alt="" class="input-icon">
+                        <input 
+                            type="date" 
+                            id="appointmentDate" 
+                            class="form-input"
+                            required
+                        >
+                        <img src="assets/icons/caret-down.svg" alt="" class="input-icon-right">
+                    </div>
+                </div>
+
+                <!-- Time -->
+                <div class="form-group">
+                    <label for="appointmentTime" class="form-label">Hora</label>
+                    <div class="input-wrapper">
+                        <img src="assets/icons/clock.svg" alt="" class="input-icon">
+                        <input 
+                            type="time" 
+                            id="appointmentTime" 
+                            class="form-input"
+                            required
+                        >
+                        <img src="assets/icons/caret-down.svg" alt="" class="input-icon-right">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary btn-submit">
+                    AGENDAR
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <p id="toastMessage"></p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Optional: Uncomment to load sample data -->
+    <!-- <script src="js/sample-data.js"></script> -->
+    <!-- <script>loadSampleData();</script> -->
+</body>
+</html>
+
